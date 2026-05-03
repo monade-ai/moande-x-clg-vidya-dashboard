@@ -1,23 +1,51 @@
-import React, { useMemo } from "react";
+import React from "react";
 import { DashboardData } from "@/utils/fetchData";
 
-export default function FunnelChart({ data }: { data: DashboardData["funnel"] }) {
+type FunnelNodeProps = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  label: string;
+  value: number;
+  color: string;
+  denominator: number;
+};
+
+const FunnelNode = ({ x, y, w, h, label, value, color, denominator }: FunnelNodeProps) => {
+  const percent = denominator > 0 ? Math.round((value / denominator) * 100) : 0;
+
+  return (
+  <g>
+    <rect x={x} y={y} width={w} height={h} fill={color} rx={4} />
+    <text x={x + w / 2} y={y + h / 2 - 8} fill="#fff" fontSize={14} fontWeight="bold" textAnchor="middle" dominantBaseline="middle">
+      {label}
+    </text>
+    <text x={x + w / 2} y={y + h / 2 + 12} fill="rgba(255,255,255,0.7)" fontSize={12} textAnchor="middle" dominantBaseline="middle">
+      {value.toLocaleString()} ({percent}%)
+    </text>
+  </g>
+  );
+};
+
+export default function FunnelChart({ data, avgScore }: { data: DashboardData["funnel"], avgScore: number }) {
   const { totalCalls, connected, didNotConnect, notInterested, uncertain, qualified } = data;
 
-  const width = 1000;
-  const height = 600;
+  const width = 940;
+  const height = 360;
   
   // Dimensions
   const boxWidth = 200;
-  const gap = 15;
+  const gap = 8;
   const startX = 20;
-  const totalY = 50;
-  const maxH = height - 100; // 500
+  const totalY = 25;
+  const maxH = height - 50; // 250
 
   // Calculate Heights based on values
   // We want to scale them relative to maxH
   // but if the total isn't exact, we scale by totalCalls.
-  const scale = (val: number) => (val / totalCalls) * maxH;
+  // Enforce a minimum height of 40 so labels and percentages always fit.
+  const scale = (val: number) => Math.max((val / totalCalls) * maxH, 40);
 
   const hTotal = scale(totalCalls);
   const hConnected = scale(connected);
@@ -46,66 +74,60 @@ export default function FunnelChart({ data }: { data: DashboardData["funnel"] })
   const y3Unc = y3NI + hNI + gap;
   const y3Qual = y3Unc + hUnc + gap;
 
+  // Proportional heights for link start points to prevent overflowing parent boxes
+  const sumStage2 = connected + didNotConnect || 1;
+  const propConn = (connected / sumStage2) * hTotal;
+  const propDnc = (didNotConnect / sumStage2) * hTotal;
+
+  const sumStage3 = notInterested + uncertain + qualified || 1;
+  const propNI = (notInterested / sumStage3) * hConnected;
+  const propUnc = (uncertain / sumStage3) * hConnected;
+  const propQual = (qualified / sumStage3) * hConnected;
+
+  const leftY2Unc = y2Conn + propNI;
+  const leftY2Qual = leftY2Unc + propUnc;
+
   // Paths
   const createPath = (sx: number, sy: number, sh: number, ex: number, ey: number, eh: number) => {
     const cx = (sx + ex) / 2;
     return `M ${sx} ${sy} C ${cx} ${sy}, ${cx} ${ey}, ${ex} ${ey} L ${ex} ${ey + eh} C ${cx} ${ey + eh}, ${cx} ${sy + sh}, ${sx} ${sy + sh} Z`;
   };
 
-  // Node component
-  const Node = ({ x, y, w, h, label, value, color }: any) => (
-    <g>
-      <rect x={x} y={y} width={w} height={h} fill={color} rx={4} />
-      {h > 30 && (
-        <text x={x + w / 2} y={y + h / 2} fill="#fff" fontSize={14} fontWeight="bold" textAnchor="middle" dominantBaseline="middle">
-          {label}
-        </text>
-      )}
-      {h > 45 && (
-        <text x={x + w / 2} y={y + h / 2 + 18} fill="rgba(255,255,255,0.7)" fontSize={12} textAnchor="middle" dominantBaseline="middle">
-          {value.toLocaleString()} ({Math.round((value / totalCalls) * 100)}%)
-        </text>
-      )}
-    </g>
-  );
-
-  // Arrow component
-  const Arrow = ({ x, y, width }: any) => (
-    <g>
-      <line x1={x} y1={y} x2={x + width - 10} y2={y} stroke="#FFC700" strokeWidth="2" strokeDasharray="4 2" />
-      <polygon points={`${x + width - 10},${y - 5} ${x + width},${y} ${x + width - 10},${y + 5}`} fill="#FFC700" />
-    </g>
-  );
-
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" preserveAspectRatio="xMidYMid meet">
       
       {/* Links Stage 1 -> Stage 2 */}
-      <path d={createPath(x1 + boxWidth, y1, hConnected, x2, y2Conn, hConnected)} fill="#FFC700" opacity={0.2} />
-      <path d={createPath(x1 + boxWidth, y1 + hConnected, hDidNotConnect, x2, y2Dnc, hDidNotConnect)} fill="#a3a3a3" opacity={0.15} />
+      <path d={createPath(x1 + boxWidth, y1, propConn, x2, y2Conn, hConnected)} fill="#FFC700" opacity={0.2} />
+      <path d={createPath(x1 + boxWidth, y1 + propConn, propDnc, x2, y2Dnc, hDidNotConnect)} fill="#a3a3a3" opacity={0.15} />
 
       {/* Links Stage 2 -> Stage 3 */}
       {/* For connected to splits, we need to map the starting Y positions dynamically from within the connected box */}
-      <path d={createPath(x2 + boxWidth, y2Conn, hNI, x3, y3NI, hNI)} fill="#ff3b3b" opacity={0.2} />
-      <path d={createPath(x2 + boxWidth, y2Conn + hNI, hUnc, x3, y3Unc, hUnc)} fill="#ff7700" opacity={0.2} />
-      <path d={createPath(x2 + boxWidth, y2Conn + hNI + hUnc, hQual, x3, y3Qual, hQual)} fill="#00d26a" opacity={0.2} />
+      <path d={createPath(x2 + boxWidth, y2Conn, propNI, x3, y3NI, hNI)} fill="#ff3b3b" opacity={0.2} />
+      <path d={createPath(x2 + boxWidth, leftY2Unc, propUnc, x3, y3Unc, hUnc)} fill="#ff7700" opacity={0.2} />
+      <path d={createPath(x2 + boxWidth, leftY2Qual, propQual, x3, y3Qual, hQual)} fill="#00d26a" opacity={0.2} />
 
       {/* Stage 1 */}
-      <Node x={x1} y={y1} w={boxWidth} h={hTotal} label="Total Calls" value={totalCalls} color="#FFC700" />
+      <FunnelNode x={x1} y={y1} w={boxWidth} h={hTotal} label="Unique Calls" value={totalCalls} color="#FFC700" denominator={totalCalls} />
 
       {/* Stage 2 */}
-      <Node x={x2} y={y2Conn} w={boxWidth} h={hConnected} label="Connected" value={connected} color="#FFC700" />
-      <Node x={x2} y={y2Dnc} w={boxWidth} h={hDidNotConnect} label="Did Not Connect" value={didNotConnect} color="#333333" />
+      <FunnelNode x={x2} y={y2Conn} w={boxWidth} h={hConnected} label="Connected" value={connected} color="#FFC700" denominator={totalCalls} />
+      <FunnelNode x={x2} y={y2Dnc} w={boxWidth} h={hDidNotConnect} label="Did Not Connect" value={didNotConnect} color="#333333" denominator={totalCalls} />
 
       {/* Stage 3 */}
-      <Node x={x3} y={y3NI} w={boxWidth} h={hNI} label="Not Interested" value={notInterested} color="#ff3b3b" />
-      <Node x={x3} y={y3Unc} w={boxWidth} h={hUnc} label="Uncertain" value={uncertain} color="#ff7700" />
-      <Node x={x3} y={y3Qual} w={boxWidth} h={hQual} label="Qualified" value={qualified} color="#00d26a" />
+      <FunnelNode x={x3} y={y3NI} w={boxWidth} h={hNI} label="Not Interested" value={notInterested} color="#ff3b3b" denominator={connected} />
+      <FunnelNode x={x3} y={y3Unc} w={boxWidth} h={hUnc} label="Uncertain" value={uncertain} color="#ff7700" denominator={connected} />
+      <FunnelNode x={x3} y={y3Qual} w={boxWidth} h={hQual} label="Qualified" value={qualified} color="#00d26a" denominator={connected} />
 
-      {/* Arrows */}
-      <Arrow x={x3 + boxWidth + 10} y={y3NI + hNI / 2} width={width - (x3 + boxWidth + 10)} />
-      <Arrow x={x3 + boxWidth + 10} y={y3Unc + hUnc / 2} width={width - (x3 + boxWidth + 10)} />
-      <Arrow x={x3 + boxWidth + 10} y={y3Qual + hQual / 2} width={width - (x3 + boxWidth + 10)} />
+      {/* Avg Qualified Score Card */}
+      <g transform={`translate(${x3}, ${height - 50})`}>
+        <rect x={0} y={0} width={boxWidth} height={42} fill="#1a1a1a" stroke="#262626" strokeWidth={1} rx={6} />
+        <text x={12} y={21} fill="#a3a3a3" fontSize={10} fontWeight="bold" textAnchor="start" dominantBaseline="middle">
+          AVG QUALIFIED SCORE:
+        </text>
+        <text x={boxWidth - 12} y={21} fill="#00d26a" fontSize={16} fontWeight="bold" textAnchor="end" dominantBaseline="middle">
+          {avgScore}%
+        </text>
+      </g>
       
     </svg>
   );

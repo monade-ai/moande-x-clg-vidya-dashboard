@@ -1,59 +1,92 @@
 import React from "react";
 import { DashboardData } from "@/utils/fetchData";
 import FunnelChart from "./FunnelChart";
-import HorizontalStackedBar from "./HorizontalStackedBar";
-import ScriptPerformanceChart from "./ScriptPerformanceChart";
+import HorizontalBarChart from "./HorizontalBarChart";
+import StackedColumnChart from "./StackedColumnChart";
 
 const colorPalette = ["#ff7700", "#ff3b3b", "#FFC700", "#00d26a", "#a3a3a3", "#262626"];
 
+const callVolumeConfig = [
+  { key: "qualified", label: "Qualified", color: "#00d26a" },
+  { key: "uncertain", label: "Uncertain", color: "#ff7700" },
+  { key: "notInterested", label: "Not Interested", color: "#ff3b3b" },
+  { key: "didNotConnect", label: "Did Not Connect", color: "#a3a3a3" },
+];
+
 export default function Dashboard({ data }: { data: DashboardData }) {
   return (
-    <div className="flex flex-col h-full w-full p-4 gap-4 bg-background">
+    <div className="flex flex-col h-full w-full p-4 gap-4 bg-background overflow-y-auto custom-scrollbar">
       
-      {/* Top Half: Funnel and Breakdown charts */}
-      <div className="flex-1 flex gap-4 min-h-0">
-        {/* Funnel Section (Left) */}
-        <div className="flex-[3] relative bg-card-bg border border-card-border rounded-xl p-4 flex flex-col">
-          <h2 className="text-sm font-semibold text-muted uppercase tracking-wider mb-2 shrink-0">Call Funnel & Qualifications</h2>
-          <div className="flex-1 w-full relative">
-            <FunnelChart data={data.funnel} />
+      {/* 1st Section: Funnel (Full Width) */}
+      <div className="shrink-0 relative bg-card-bg border border-card-border rounded-xl p-4 flex flex-col">
+        <h2 className="text-sm font-semibold text-muted uppercase tracking-wider mb-4 shrink-0">Call Funnel & Qualifications</h2>
+        <div className="w-full relative flex items-center justify-center">
+          <FunnelChart data={data.funnel} avgScore={data.avgQualifiedScore} />
+        </div>
+      </div>
+
+      {/* 2nd Section: Why Not Interested & Why Uncertain (50-50 Split) */}
+      <div className="flex flex-col md:flex-row gap-4 shrink-0">
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Why Not Interested</h2>
+          <div className="flex-1 min-h-0">
+            <HorizontalBarChart data={data.notInterestedReasons} colors={colorPalette} />
           </div>
         </div>
 
-        {/* Breakdown Section (Right) */}
-        <div className="flex-[2] flex flex-col gap-4 min-h-0">
-          
-          <div className="flex gap-4 flex-[1.2] min-h-0">
-            {/* Why Not Interested */}
-            <div className="flex-1 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-center">
-              <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4">Why Not Interested</h2>
-              <HorizontalStackedBar data={data.notInterestedReasons} colors={colorPalette} />
-            </div>
-
-            {/* Avg Confidence Score */}
-            <div className="w-[180px] bg-card-bg border border-card-border rounded-xl p-4 flex flex-col items-center justify-center">
-              <h2 className="text-xs font-semibold text-muted uppercase tracking-wider text-center mb-2">
-                Avg Qualified<br/>Confidence Score
-              </h2>
-              <div className="text-5xl font-bold text-green flex items-baseline">
-                {data.avgQualifiedScore}<span className="text-xl ml-1 text-muted">%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Why Uncertain */}
-          <div className="flex-[1] min-h-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-center">
-            <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4">Why Uncertain</h2>
-            <HorizontalStackedBar data={data.uncertainReasons} colors={colorPalette} />
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Why Uncertain</h2>
+          <div className="flex-1 min-h-0">
+            <HorizontalBarChart data={data.uncertainReasons} colors={colorPalette} />
           </div>
         </div>
       </div>
 
-      {/* Bottom Half: Script Performance */}
-      <div className="h-[30vh] shrink-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col">
-        <h2 className="text-sm font-semibold text-muted uppercase tracking-wider mb-2 shrink-0">Script Performance</h2>
-        <div className="flex-1 w-full relative">
-          <ScriptPerformanceChart data={data.scriptPerformance} />
+      {/* 4th Section: Intelligence Statistics (50-50 Split) */}
+      <div className="flex flex-col md:flex-row gap-4 shrink-0">
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start relative">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Agent Intelligence Statistics (Comprehensive)</h2>
+          <div className="flex-1 w-full pb-6">
+            <HorizontalBarChart data={data.agentIntelligenceComprehensive} colors={colorPalette} valueMode="absolute" />
+          </div>
+          <div className="absolute bottom-3 right-6 text-[10px] text-muted italic">
+            *For calls more than 30 seconds
+          </div>
+        </div>
+
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start relative">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Agent Intelligence Statistics per Call</h2>
+          <div className="flex-1 w-full pb-6">
+            <HorizontalBarChart data={data.agentIntelligencePerCall} colors={colorPalette} valueMode="absolute" />
+          </div>
+          <div className="absolute bottom-3 right-6 text-[10px] text-muted italic">
+            *For calls more than 30 seconds
+          </div>
+        </div>
+      </div>
+
+      {/* 5th Section: Objection Recovery & Saved Leads (50-50 Split) */}
+      <div className="flex flex-col md:flex-row gap-4 shrink-0">
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Objection Recovery Rate</h2>
+          <div className="flex-1 w-full pb-4">
+            <HorizontalBarChart data={data.objectionRecovery} colors={colorPalette} valueMode="fixed-100" />
+          </div>
+        </div>
+
+        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+          <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Saved Leads Impact</h2>
+          <div className="flex-1 w-full pb-4">
+            <HorizontalBarChart data={data.savedLeadsImpact} colors={colorPalette} valueMode="absolute" />
+          </div>
+        </div>
+      </div>
+
+      {/* 6th Section: Call Volume (Bottom) */}
+      <div className="shrink-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-center">
+        <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Call Volume</h2>
+        <div className="flex-1 w-full pt-4 pb-8">
+          <StackedColumnChart data={data.callVolume} config={callVolumeConfig} />
         </div>
       </div>
 

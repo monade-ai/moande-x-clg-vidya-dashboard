@@ -21,7 +21,7 @@ const COLORS = {
 export default function ScriptPerformanceChart({
   data,
 }: {
-  data: DashboardData["scriptPerformance"];
+  data: DashboardData["callVolume"];
 }) {
   return (
     <ResponsiveContainer width="100%" height="100%">
