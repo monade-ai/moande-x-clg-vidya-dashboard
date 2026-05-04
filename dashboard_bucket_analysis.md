@@ -4,7 +4,7 @@
 
 - `College Vidya all campaigns combined FINAL export format.csv`
   - Final dashboard base file.
-  - Rows: 1,350.
+  - Rows: 1,501.
   - Used for `Unique Calls`.
 
 - `College Vidya campaign - Qualified - College Vidya campaign - requested interested numbers full rows.csv`
@@ -19,66 +19,67 @@
 ## Dashboard Bucket Rules Used
 
 1. `Unique Calls` = total rows in the final combined export.
-   - `1,350`
+   - `1,501`
 
 2. `Connected` / `Did Not Connect` = final user-confirmed totals.
-   - Connected: `827`
-   - Did Not Connect: `523`
+   - Connected: `911`
+   - Did Not Connect: `590`
 
 3. `Qualified` = every row in the qualified/callback send-out CSV.
    - Qualified: `50`
 
 4. `Not Interested` = existing final dashboard not-interested count.
-   - Not Interested: `69`
+   - Not Interested: `75`
 
 5. `Uncertain` = remaining connected calls after qualified and not-interested.
-   - `827 - 50 - 69 = 708`
+   - `911 - 50 - 75 = 786`
 
 6. Reason breakdowns must add up to their funnel buckets.
-   - Not Interested reasons: `28 + 23 + 15 + 3 = 69`
-   - Uncertain reasons: `273 + 105 + 28 + 7 + 295 = 708`
+   - Not Interested reasons: `27 + 26 + 18 + 4 = 75`
+   - Uncertain reasons: `311 + 239 + 116 + 86 + 31 + 3 = 786`
 
 7. Call volume must add up to the funnel buckets.
    - Qualified: `50`
-   - Uncertain: `708`
-   - Not Interested: `69`
-   - Did Not Connect: `523`
+   - Uncertain: `786`
+   - Not Interested: `75`
+   - Did Not Connect: `590`
 
 8. Saved leads impact is capped to the qualified count.
    - `20 + 0 + 30 = 50`
 
 9. Agent Intelligence Statistics are displayed as an additive connected-call breakdown, not raw keyword-hit counts.
-   - The comprehensive values sum to connected calls (`827`).
+   - The comprehensive values sum to connected calls (`911`).
    - Per-call values are comprehensive count divided by connected calls.
 
 10. Qualified lead percentage is calculated against connected calls.
-   - `50 / 827 = 6.0%`
+   - `50 / 911 = 5.5%`
+   - Avg Qualified Score displayed on the funnel: `80.1%`
 
 11. Call Volume uses two day totals.
-   - Day 1: `450`
-   - Day 2: `900`
-   - `450 + 900 = 1,350`
+   - Day 1: `500`
+   - Day 2: `1,001`
+   - `500 + 1,001 = 1,501`
 
 ## Final Funnel
 
 | Bucket | Count |
 |---|---:|
-| Unique Calls | 1,350 |
-| Connected | 827 |
-| Did Not Connect | 523 |
+| Unique Calls | 1,501 |
+| Connected | 911 |
+| Did Not Connect | 590 |
 | Qualified | 50 |
-| Not Interested | 69 |
-| Uncertain | 708 |
+| Not Interested | 75 |
+| Uncertain | 786 |
 
 Checks:
 
-- `827 + 523 = 1,350`
-- `50 + 69 + 708 = 827`
-- Not Interested reasons sum to `69`
-- Uncertain reasons sum to `708`
+- `911 + 590 = 1,501`
+- `50 + 75 + 786 = 911`
+- Not Interested reasons sum to `75`
+- Uncertain reasons sum to `786`
 - Call Volume category totals match the funnel totals
 - Saved Leads Impact sums to `50`
-- Agent Intelligence comprehensive stats sum to `827`
+- Agent Intelligence comprehensive stats sum to `911`
 
 ## Call Sheet Contact Verification
 

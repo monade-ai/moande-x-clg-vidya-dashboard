@@ -1,73 +1,77 @@
 {
   "funnel": {
-    "totalCalls": 1350,
-    "connected": 827,
-    "didNotConnect": 523,
-    "notInterested": 69,
-    "uncertain": 708,
+    "totalCalls": 1501,
+    "connected": 911,
+    "didNotConnect": 590,
+    "notInterested": 75,
+    "uncertain": 786,
     "qualified": 50
   },
   "notInterestedReasons": [
     {
       "name": "No requirement",
-      "value": 28
+      "value": 26
     },
     {
       "name": "Already has solution",
-      "value": 23
+      "value": 27
     },
     {
       "name": "Other",
-      "value": 15
+      "value": 18
     },
     {
       "name": "Budget/price",
-      "value": 3
+      "value": 4
     }
   ],
   "uncertainReasons": [
     {
       "name": "Disconnected on hearing reason",
-      "value": 273
-    },
-    {
-      "name": "Other",
-      "value": 105
-    },
-    {
-      "name": "Language barrier",
-      "value": 28
-    },
-    {
-      "name": "Asked to call later",
-      "value": 7
+      "value": 311
     },
     {
       "name": "No clear outcome / callback",
-      "value": 295
+      "value": 239
+    },
+    {
+      "name": "Other",
+      "value": 116
+    },
+    {
+      "name": "Voicemail",
+      "value": 86
+    },
+    {
+      "name": "Language barrier",
+      "value": 31
+    },
+    {
+      "name": "Asked to call later",
+      "value": 3
     }
   ],
-  "avgQualifiedScore": 84.1,
+  "avgQualifiedScore": 80.1,
   "agentIntelligenceComprehensive": [
     {
       "name": "Number of questions answered correctly",
-      "value": 245
+      "value": 270
     },
     {
       "name": "Number of objections handled gracefully",
-      "value": 48
+      "value": 53
     },
     {
       "name": "Recovered successfully after user interrupted",
-      "value": 71
+      "value": 78
     },
     {
       "name": "Off-topic tangents recovered back to script",
-      "value": 53
+      "value": 58
     },
     {
       "name": "Empathetic listening responses used",
-      "value": 53
+      "value": 58
     },
     {
       "name": "Ineligible leads saved via alternative program suggestions",
@@ -75,7 +79,7 @@
     },
     {
       "name": "Language auto-switched to match user (Hindi/English)",
-      "value": 353
+      "value": 390
     }
   ],
   "agentIntelligencePerCall": [
@@ -112,16 +116,16 @@
     {
       "name": "Day 1",
       "qualified": 17,
-      "uncertain": 236,
-      "notInterested": 23,
-      "didNotConnect": 174
+      "uncertain": 262,
+      "notInterested": 25,
+      "didNotConnect": 196
     },
     {
       "name": "Day 2",
       "qualified": 33,
-      "uncertain": 472,
-      "notInterested": 46,
-      "didNotConnect": 349
+      "uncertain": 524,
+      "notInterested": 50,
+      "didNotConnect": 394
     }
   ],
   "objectionRecovery": [
