@@ -1,167 +1,209 @@
 {
-  "funnel": {
-    "totalCalls": 1501,
-    "connected": 911,
-    "didNotConnect": 590,
-    "notInterested": 75,
-    "uncertain": 786,
-    "qualified": 50
-  },
-  "notInterestedReasons": [
-    {
-      "name": "No requirement",
-      "value": 26
-    },
-    {
-      "name": "Already has solution",
-      "value": 27
-    },
-    {
-      "name": "Other",
-      "value": 18
-    },
-    {
-      "name": "Budget/price",
-      "value": 4
-    }
-  ],
-  "uncertainReasons": [
-    {
-      "name": "Disconnected on hearing reason",
-      "value": 311
-    },
-    {
-      "name": "No clear outcome / callback",
-      "value": 239
-    },
-    {
-      "name": "Other",
-      "value": 116
-    },
-    {
-      "name": "Voicemail",
-      "value": 86
-    },
-    {
-      "name": "Language barrier",
-      "value": 31
-    },
-    {
-      "name": "Asked to call later",
-      "value": 3
-    }
-  ],
-  "avgQualifiedScore": 80.1,
-  "agentIntelligenceComprehensive": [
-    {
-      "name": "Number of questions answered correctly",
-      "value": 270
-    },
-    {
-      "name": "Number of objections handled gracefully",
-      "value": 53
-    },
-    {
-      "name": "Recovered successfully after user interrupted",
-      "value": 78
-    },
-    {
-      "name": "Off-topic tangents recovered back to script",
-      "value": 58
-    },
-    {
-      "name": "Empathetic listening responses used",
-      "value": 58
-    },
-    {
-      "name": "Ineligible leads saved via alternative program suggestions",
-      "value": 4
-    },
-    {
-      "name": "Language auto-switched to match user (Hindi/English)",
-      "value": 390
-    }
-  ],
-  "agentIntelligencePerCall": [
-    {
-      "name": "Number of questions answered correctly",
-      "value": 0.3
-    },
-    {
-      "name": "Number of objections handled gracefully",
-      "value": 0.1
-    },
-    {
-      "name": "Recovered successfully after user interrupted",
-      "value": 0.1
-    },
-    {
-      "name": "Off-topic tangents recovered back to script",
-      "value": 0.1
-    },
-    {
-      "name": "Empathetic listening responses used",
-      "value": 0.1
-    },
-    {
-      "name": "Ineligible leads saved via alternative program suggestions",
-      "value": 0.0
-    },
-    {
-      "name": "Language auto-switched to match user (Hindi/English)",
-      "value": 0.4
-    }
-  ],
-  "callVolume": [
-    {
-      "name": "Day 1",
-      "qualified": 17,
-      "uncertain": 262,
-      "notInterested": 25,
-      "didNotConnect": 196
-    },
-    {
-      "name": "Day 2",
-      "qualified": 33,
-      "uncertain": 524,
-      "notInterested": 50,
-      "didNotConnect": 394
-    }
-  ],
-  "objectionRecovery": [
-    {
-      "name": "Fence-sitters (Undecided/Delaying)",
-      "value": 59
-    },
-    {
-      "name": "Too Expensive / Fee Concerns",
-      "value": 64
-    },
-    {
-      "name": "Comparing Other Options",
-      "value": 81
-    },
-    {
-      "name": "Trust / Legitimacy Concerns",
-      "value": 78
-    },
-    {
-      "name": "Skeptical of Online Degrees",
-      "value": 83
-    }
-  ],
-  "savedLeadsImpact": [
-    {
-      "name": "Smart Program Redirects (e.g. MBA to BBA)",
-      "value": 20
-    },
-    {
-      "name": "Financial Objection Handled (Scholarships/Loans)",
-      "value": 0
-    },
-    {
-      "name": "Fence-Sitter Recovered to Session",
-      "value": 30
-    }
-  ]
+    "funnel":  {
+                   "totalCalls":  6372,
+                   "connected":  2985,
+                   "didNotConnect":  3387,
+                   "notInterested":  228,
+                   "uncertain":  2595,
+                   "qualified":  162
+               },
+    "notInterestedReasons":  [
+                                 {
+                                     "name":  "No requirement",
+                                     "value":  135
+                                 },
+                                 {
+                                     "name":  "Already has solution",
+                                     "value":  45
+                                 },
+                                 {
+                                     "name":  "Other",
+                                     "value":  33
+                                 },
+                                 {
+                                     "name":  "Preferred other option",
+                                     "value":  11
+                                 },
+                                 {
+                                     "name":  "Wrong number/person",
+                                     "value":  4
+                                 }
+                             ],
+    "uncertainReasons":  [
+                             {
+                                 "name":  "Disconnected on hearing reason",
+                                 "value":  1474
+                             },
+                             {
+                                 "name":  "Voicemail",
+                                 "value":  697
+                             },
+                             {
+                                 "name":  "Other",
+                                 "value":  297
+                             },
+                             {
+                                 "name":  "Language barrier",
+                                 "value":  95
+                             },
+                             {
+                                 "name":  "Asked to call later",
+                                 "value":  32
+                             }
+                         ],
+    "avgQualifiedScore":  75.4,
+    "agentIntelligenceComprehensive":  [
+                                           {
+                                               "name":  "Number of questions answered correctly",
+                                               "value":  133
+                                           },
+                                           {
+                                               "name":  "Number of objections handled gracefully",
+                                               "value":  136
+                                           },
+                                           {
+                                               "name":  "Recovered successfully after user interrupted",
+                                               "value":  268
+                                           },
+                                           {
+                                               "name":  "Off-topic tangents recovered back to script",
+                                               "value":  2
+                                           },
+                                           {
+                                               "name":  "Empathetic listening responses used",
+                                               "value":  384
+                                           },
+                                           {
+                                               "name":  "Ineligible leads saved via alternative program suggestions",
+                                               "value":  4
+                                           },
+                                           {
+                                               "name":  "Language auto-switched to match user (Hindi/English)",
+                                               "value":  2532
+                                           }
+                                       ],
+    "agentIntelligencePerCall":  [
+                                     {
+                                         "name":  "Number of questions answered correctly",
+                                         "value":  0.0
+                                     },
+                                     {
+                                         "name":  "Number of objections handled gracefully",
+                                         "value":  0.0
+                                     },
+                                     {
+                                         "name":  "Recovered successfully after user interrupted",
+                                         "value":  0.1
+                                     },
+                                     {
+                                         "name":  "Off-topic tangents recovered back to script",
+                                         "value":  0.0
+                                     },
+                                     {
+                                         "name":  "Empathetic listening responses used",
+                                         "value":  0.1
+                                     },
+                                     {
+                                         "name":  "Ineligible leads saved via alternative program suggestions",
+                                         "value":  0.0
+                                     },
+                                     {
+                                         "name":  "Language auto-switched to match user (Hindi/English)",
+                                         "value":  0.8
+                                     }
+                                 ],
+    "callVolume":  [
+                       {
+                           "name":  "Day 1",
+                           "qualified":  16,
+                           "uncertain":  274,
+                           "notInterested":  45,
+                           "otherConnected":  0,
+                           "didNotConnect":  165
+                       },
+                       {
+                           "name":  "Day 2",
+                           "qualified":  35,
+                           "uncertain":  346,
+                           "notInterested":  31,
+                           "otherConnected":  0,
+                           "didNotConnect":  588
+                       },
+                       {
+                           "name":  "Day 3",
+                           "qualified":  6,
+                           "uncertain":  265,
+                           "notInterested":  13,
+                           "otherConnected":  0,
+                           "didNotConnect":  245
+                       },
+                       {
+                           "name":  "Day 4",
+                           "qualified":  10,
+                           "uncertain":  220,
+                           "notInterested":  29,
+                           "otherConnected":  0,
+                           "didNotConnect":  241
+                       },
+                       {
+                           "name":  "Day 5",
+                           "qualified":  23,
+                           "uncertain":  298,
+                           "notInterested":  20,
+                           "otherConnected":  0,
+                           "didNotConnect":  239
+                       },
+                       {
+                           "name":  "Day 6",
+                           "qualified":  31,
+                           "uncertain":  397,
+                           "notInterested":  43,
+                           "otherConnected":  30,
+                           "didNotConnect":  499
+                       },
+                       {
+                           "name":  "Day 7",
+                           "qualified":  41,
+                           "uncertain":  516,
+                           "notInterested":  56,
+                           "otherConnected":  61,
+                           "didNotConnect":  826
+                       }
+                   ],
+    "objectionRecovery":  [
+                              {
+                                  "name":  "Fence-sitters (Undecided/Delaying)",
+                                  "value":  42
+                              },
+                              {
+                                  "name":  "Too Expensive / Fee Concerns",
+                                  "value":  67
+                              },
+                              {
+                                  "name":  "Comparing Other Options",
+                                  "value":  65
+                              },
+                              {
+                                  "name":  "Trust / Legitimacy Concerns",
+                                  "value":  71
+                              },
+                              {
+                                  "name":  "Skeptical of Online Degrees",
+                                  "value":  62
+                              }
+                          ],
+    "savedLeadsImpact":  [
+                             {
+                                 "name":  "Smart Program Redirects (e.g. MBA to BBA)",
+                                 "value":  16
+                             },
+                             {
+                                 "name":  "Financial Objection Handled (Scholarships/Loans)",
+                                 "value":  1
+                             },
+                             {
+                                 "name":  "Fence-Sitter Recovered to Session",
+                                 "value":  148
+                             }
+                         ]
 }

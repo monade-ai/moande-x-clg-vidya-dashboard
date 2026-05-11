@@ -10,6 +10,7 @@ const callVolumeConfig = [
   { key: "qualified", label: "Qualified", color: "#00d26a" },
   { key: "uncertain", label: "Uncertain", color: "#ff7700" },
   { key: "notInterested", label: "Not Interested", color: "#ff3b3b" },
+  { key: "otherConnected", label: "Other Connected", color: "#FFC700" },
   { key: "didNotConnect", label: "Did Not Connect", color: "#a3a3a3" },
 ];
 

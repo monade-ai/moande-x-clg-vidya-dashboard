@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "generate:data": "python scripts/generate_dashboard_data.py"
+    "generate:data": "python scripts/generate_dashboard_data.py",
+    "generate:data:llm": "python scripts/generate_dashboard_data.py --llm-classify"
   },
   "dependencies": {
     "next": "16.2.4",

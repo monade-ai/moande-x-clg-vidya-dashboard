@@ -21,6 +21,7 @@ export interface DashboardData {
     qualified: number;
     uncertain: number;
     notInterested: number;
+    otherConnected?: number;
     didNotConnect: number;
   }[];
   

@@ -13,7 +13,7 @@ type FunnelNodeProps = {
 };
 
 const FunnelNode = ({ x, y, w, h, label, value, color, denominator }: FunnelNodeProps) => {
-  const percent = denominator > 0 ? Math.round((value / denominator) * 100) : 0;
+  const percent = denominator > 0 ? ((value / denominator) * 100).toFixed(1) : "0.0";
 
   return (
   <g>
