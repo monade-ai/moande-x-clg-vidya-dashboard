@@ -15,6 +15,10 @@ const callVolumeConfig = [
 ];
 
 export default function Dashboard({ data }: { data: DashboardData }) {
+  const hasAgentIntelligence = data.agentIntelligenceComprehensive.length > 0
+    || data.agentIntelligencePerCall.length > 0;
+  const hasLeadImpact = data.objectionRecovery.length > 0 || data.savedLeadsImpact.length > 0;
+
   return (
     <div className="flex flex-col h-full w-full p-4 gap-4 bg-background overflow-y-auto custom-scrollbar">
       
@@ -27,7 +31,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
       </div>
 
       {/* 2nd Section: Why Not Interested & Why Uncertain (50-50 Split) */}
-      <div className="flex flex-col md:flex-row gap-4 shrink-0">
+      {hasAgentIntelligence && <div className="flex flex-col md:flex-row gap-4 shrink-0">
         <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
           <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Why Not Interested</h2>
           <div className="flex-1 min-h-0">
@@ -41,7 +45,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
             <HorizontalBarChart data={data.uncertainReasons} colors={colorPalette} />
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* 4th Section: Intelligence Statistics (50-50 Split) */}
       <div className="flex flex-col md:flex-row gap-4 shrink-0">
@@ -67,21 +71,21 @@ export default function Dashboard({ data }: { data: DashboardData }) {
       </div>
 
       {/* 5th Section: Objection Recovery & Saved Leads (50-50 Split) */}
-      <div className="flex flex-col md:flex-row gap-4 shrink-0">
-        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+      {hasLeadImpact && <div className="flex flex-col md:flex-row gap-4 shrink-0">
+        {data.objectionRecovery.length > 0 && <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
           <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Objection Recovery Rate</h2>
           <div className="flex-1 w-full pb-4">
             <HorizontalBarChart data={data.objectionRecovery} colors={colorPalette} valueMode="fixed-100" />
           </div>
-        </div>
+        </div>}
 
-        <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
+        {data.savedLeadsImpact.length > 0 && <div className="flex-1 min-w-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-start">
           <h2 className="text-sm font-semibold text-monade uppercase tracking-wider mb-4 shrink-0">Saved Leads Impact</h2>
           <div className="flex-1 w-full pb-4">
             <HorizontalBarChart data={data.savedLeadsImpact} colors={colorPalette} valueMode="absolute" />
           </div>
-        </div>
-      </div>
+        </div>}
+      </div>}
 
       {/* 6th Section: Call Volume (Bottom) */}
       <div className="shrink-0 bg-card-bg border border-card-border rounded-xl p-4 flex flex-col justify-center">

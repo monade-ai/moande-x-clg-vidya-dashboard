@@ -29,6 +29,50 @@ export interface DashboardData {
   savedLeadsImpact: { name: string; value: number }[];
 }
 
+interface AggregatorDashboardData {
+  funnel: DashboardData['funnel'];
+  kpis: {
+    avgQualifiedScore?: number;
+  };
+  daily: {
+    name: string;
+    connected: number;
+    didNotConnect: number;
+    qualified: number;
+    uncertain: number;
+    notInterested: number;
+  }[];
+  notInterestedReasons: DashboardData['notInterestedReasons'];
+  uncertainReasons: DashboardData['uncertainReasons'];
+  savedLeadsImpact?: DashboardData['savedLeadsImpact'];
+}
+
+function fromAggregator(data: AggregatorDashboardData): DashboardData {
+  return {
+    funnel: data.funnel,
+    notInterestedReasons: data.notInterestedReasons || [],
+    uncertainReasons: data.uncertainReasons || [],
+    avgQualifiedScore: data.kpis?.avgQualifiedScore || 0,
+    // The live call_analytics schema does not currently produce these legacy
+    // CSV-only measurements. Keep them empty rather than displaying stale data.
+    agentIntelligenceComprehensive: [],
+    agentIntelligencePerCall: [],
+    callVolume: (data.daily || []).map((row) => ({
+      name: row.name,
+      qualified: row.qualified,
+      uncertain: row.uncertain,
+      notInterested: row.notInterested,
+      otherConnected: Math.max(
+        row.connected - row.qualified - row.uncertain - row.notInterested,
+        0,
+      ),
+      didNotConnect: row.didNotConnect,
+    })),
+    objectionRecovery: [],
+    savedLeadsImpact: data.savedLeadsImpact || [],
+  };
+}
+
 const dummyData: DashboardData = {
   funnel: {
     totalCalls: 2000,
@@ -105,6 +149,12 @@ const dummyData: DashboardData = {
 
 export const fetchDashboardData = async (sheetUrl: string): Promise<DashboardData> => {
   try {
+    const liveResponse = await fetch('/api/dashboard?preset=30d', { cache: 'no-store' });
+    if (liveResponse.ok) {
+      return fromAggregator(await liveResponse.json() as AggregatorDashboardData);
+    }
+
+    console.warn('Live analytics unavailable; using generated dashboard fallback');
     const generatedResponse = await fetch('/dashboard_data.json', { cache: 'no-store' });
     if (generatedResponse.ok) {
       return await generatedResponse.json() as DashboardData;
