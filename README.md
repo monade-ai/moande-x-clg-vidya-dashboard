@@ -1,5 +1,20 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Live analytics configuration
+
+The dashboard reads bounded, server-side aggregates from Monade's analytics
+aggregator through `/api/dashboard`. Configure these server-only environment
+variables in the deployment:
+
+```bash
+ANALYTICS_AGGREGATOR_URL=https://service.monade.ai/analytics
+ANALYTICS_SERVICE_API_KEY=replace-with-the-shared-service-token
+COLLEGE_VIDYA_USER_UID=replace-with-the-college-vidya-user-uid
+```
+
+The service token and user UID are never exposed to the browser. If live
+analytics is unavailable, the UI falls back to `public/dashboard_data.json`.
+
 ## Getting Started
 
 First, run the development server:
